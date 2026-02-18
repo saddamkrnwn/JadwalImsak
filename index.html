@@ -1,0 +1,163 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Countdown Imsak & Buka Puasa 2026 - DKI Jakarta</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.container {
+  padding: 30px;
+  max-width: 400px;
+}
+
+h1 {
+  font-size: 18px;
+  opacity: 0.8;
+}
+
+h2 {
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+#countdown {
+  font-size: 48px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+button {
+  margin-top: 25px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #25D366;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.branding {
+  margin-top: 40px;
+  font-size: 13px;
+  opacity: 0.6;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Ramadhan 1447 H - DKI Jakarta</h1>
+  <h2 id="status">Loading...</h2>
+  <div id="countdown">00:00:00</div>
+
+  <button onclick="shareWhatsApp()">Share ke WhatsApp</button>
+
+  <div class="branding">
+    Powered by <strong>BigBox Agency</strong><br/>
+    Digital Campaign & Social Media Strategist
+  </div>
+</div>
+
+<script>
+const jadwal = {
+"2026-02-19": { imsak: "04:33", maghrib: "18:15" },
+"2026-02-20": { imsak: "04:33", maghrib: "18:14" },
+"2026-02-21": { imsak: "04:33", maghrib: "18:14" },
+"2026-02-22": { imsak: "04:33", maghrib: "18:14" },
+"2026-02-23": { imsak: "04:33", maghrib: "18:13" },
+"2026-02-24": { imsak: "04:33", maghrib: "18:13" },
+"2026-02-25": { imsak: "04:33", maghrib: "18:12" },
+"2026-02-26": { imsak: "04:33", maghrib: "18:12" },
+"2026-02-27": { imsak: "04:33", maghrib: "18:12" },
+"2026-02-28": { imsak: "04:33", maghrib: "18:11" },
+"2026-03-01": { imsak: "04:33", maghrib: "18:11" },
+"2026-03-02": { imsak: "04:33", maghrib: "18:10" },
+"2026-03-03": { imsak: "04:33", maghrib: "18:10" },
+"2026-03-04": { imsak: "04:33", maghrib: "18:09" },
+"2026-03-05": { imsak: "04:33", maghrib: "18:09" },
+"2026-03-06": { imsak: "04:33", maghrib: "18:08" },
+"2026-03-07": { imsak: "04:32", maghrib: "18:08" },
+"2026-03-08": { imsak: "04:32", maghrib: "18:07" },
+"2026-03-09": { imsak: "04:32", maghrib: "18:07" },
+"2026-03-10": { imsak: "04:32", maghrib: "18:07" },
+"2026-03-11": { imsak: "04:32", maghrib: "18:07" },
+"2026-03-12": { imsak: "04:32", maghrib: "18:06" },
+"2026-03-13": { imsak: "04:32", maghrib: "18:05" },
+"2026-03-14": { imsak: "04:32", maghrib: "18:05" },
+"2026-03-15": { imsak: "04:32", maghrib: "18:04" },
+"2026-03-16": { imsak: "04:31", maghrib: "18:04" },
+"2026-03-17": { imsak: "04:31", maghrib: "18:03" },
+"2026-03-18": { imsak: "04:31", maghrib: "18:03" },
+"2026-03-19": { imsak: "04:31", maghrib: "18:02" },
+"2026-03-20": { imsak: "04:31", maghrib: "18:02" }
+};
+
+function updateCountdown() {
+  const now = new Date();
+  const today = now.toISOString().split("T")[0];
+
+  if (!jadwal[today]) {
+    document.getElementById("status").innerText = "Ramadhan belum dimulai / sudah selesai";
+    return;
+  }
+
+  const imsak = new Date(today + "T" + jadwal[today].imsak + ":00");
+  const maghrib = new Date(today + "T" + jadwal[today].maghrib + ":00");
+
+  let target;
+  let label;
+
+  if (now < imsak) {
+    target = imsak;
+    label = "Menuju Imsak";
+  } else if (now < maghrib) {
+    target = maghrib;
+    label = "Menuju Buka Puasa";
+  } else {
+    label = "Menunggu Imsak Besok";
+    document.getElementById("status").innerText = label;
+    return;
+  }
+
+  const diff = target - now;
+  const h = Math.floor(diff / (1000 * 60 * 60));
+  const m = Math.floor((diff / (1000 * 60)) % 60);
+  const s = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("status").innerText = label;
+  document.getElementById("countdown").innerText =
+    `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function shareWhatsApp() {
+  const status = document.getElementById("status").innerText;
+  const time = document.getElementById("countdown").innerText;
+  const text = `🕌 ${status}\n⏳ Sisa waktu: ${time}\n\nCek juga countdown Ramadhan di sini:\n` + window.location.href;
+  const url = "https://wa.me/?text=" + encodeURIComponent(text);
+  window.open(url, "_blank");
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+
+</body>
+</html>
